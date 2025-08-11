@@ -9,17 +9,21 @@ import org.springframework.web.client.RestTemplate;
 @Component
 public class ProductServiceClient {
 
-    private final RestTemplateBuilder restTemplateBuilder;
+    private final RestTemplate restTemplate;
     
-    public ProductServiceClient(RestTemplateBuilder restTemplateBuilder) {
-        this.restTemplateBuilder = restTemplateBuilder;
+    public ProductServiceClient(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
     }
     
     public ProductDTO getProductById(Long productId){
     
-        RestTemplate restTemplate = restTemplateBuilder.build();
+        /* RestTemplate restTemplate = restTemplateBuilder.build(); */
         // Should not hard code the url
-        String url = "http://localhost:3000/api/products/" + productId;
+        /* String url = "http://localhost:3000/api/products/" + productId; */
+        // not recommended to hard code the url, use configuration properties instead > instead use eureka or service discovery
+        
+        String url = "http://ECOMMERCESPRING/api/products/" + productId;
+        // ECOMMERCESPRING is the name of the service registered in Eureka
     
         ResponseEntity<ProductDTO> response = restTemplate.getForEntity(url,ProductDTO.class);
         return response.getBody();
